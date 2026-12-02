@@ -1,64 +1,67 @@
 {{ define "main" }}
+  {{- $sections := split .Content "<hr>" -}}
+
   <section class="page-header">
     <div class="container">
       {{- partial "breadcrumbs.html" . -}}
-      <span class="page-header__eyebrow">{{ .Params.eyebrow | default "About Me" }}</span>
-      <h1 class="page-header__title">{{ .Params.headline | default .Title }}</h1>
-      <p class="page-header__lead">{{ .Params.intro }}</p>
-    </div>
-  </section>
-
-  <!-- Education Timeline -->
-  <section class="section">
-    <div class="container">
-      {{- partial "section-heading.html" (dict
-          "eyebrow" "Academic Background"
-          "title" "Education"
-          "subtitle" "Academic progression in Computer Science and Engineering and foundational schooling."
-      ) -}}
-      {{- partial "timeline.html" (dict "items" .Params.education) -}}
-    </div>
-  </section>
-
-  <!-- Technical Interests -->
-  <section class="section section--alt">
-    <div class="container">
-      {{- partial "section-heading.html" (dict
-          "eyebrow" "Focus Areas"
-          "title" "Technical Interests"
-          "subtitle" "Domains where I actively build projects, study engineering fundamentals, and explore modern tools."
-      ) -}}
-      <div class="interest-grid">
-        {{- range .Params.technical_interests }}
-          <article class="interest-card reveal">
-            <h3 class="interest-card__title">{{ .title }}</h3>
-            <p class="interest-card__desc">{{ .description }}</p>
-          </article>
-        {{- end }}
+      <span class="page-header__eyebrow">About Me</span>
+      <div class="page-header__md">
+        {{ index $sections 0 | safeHTML }}
       </div>
     </div>
   </section>
 
-  <!-- Personal Interests -->
-  <section class="section section--compact">
-    <div class="container">
-      <div class="personal-strip reveal">
-        <div>
-          <span class="section-heading__eyebrow">Beyond Engineering</span>
-          <h2 style="margin-bottom: 0.35rem; font-size: 1.35rem;">Personal Interests</h2>
-          <p style="color: var(--color-text-secondary); font-size: 0.95rem;">
-            Creative pursuits that balance technical work with discipline and artistic expression.
-          </p>
+  {{- if ge (len $sections) 2 -}}
+    {{- $eduParts := split (index $sections 1) "<h3" -}}
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__main">
+            <span class="section-heading__eyebrow">Academic Background</span>
+            {{ index $eduParts 0 | safeHTML }}
+          </div>
         </div>
-        <div class="tags-wrap" aria-label="Personal interests">
-          {{- range .Params.personal_interests }}
-            <span class="strength-tag">
-              <span class="strength-tag__dot" aria-hidden="true"></span>
-              <span>{{ . }}</span>
-            </span>
+
+        <div class="timeline">
+          {{- range after 1 $eduParts }}
+            <article class="timeline-item reveal">
+              {{ printf "<h3%s" . | safeHTML }}
+            </article>
           {{- end }}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  {{- end -}}
+
+  {{- if ge (len $sections) 3 -}}
+    {{- $intParts := split (index $sections 2) "<h3" -}}
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__main">
+            <span class="section-heading__eyebrow">Focus Areas</span>
+            {{ index $intParts 0 | safeHTML }}
+          </div>
+        </div>
+
+        <div class="interest-grid">
+          {{- range after 1 $intParts }}
+            <article class="interest-card reveal">
+              {{ printf "<h3%s" . | safeHTML }}
+            </article>
+          {{- end }}
+        </div>
+      </div>
+    </section>
+  {{- end -}}
+
+  {{- if ge (len $sections) 4 -}}
+    <section class="section section--compact">
+      <div class="container">
+        <div class="personal-strip md-badges reveal">
+          {{ index $sections 3 | safeHTML }}
+        </div>
+      </div>
+    </section>
+  {{- end -}}
 {{ end }}

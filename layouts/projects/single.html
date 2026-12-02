@@ -15,11 +15,11 @@
   <section class="section">
     <div class="container">
       <div class="project-detail__layout">
-        <article class="prose">
+        <article class="prose reveal">
           {{- with .Params.image }}
             <img class="project-detail__hero-img"
                  src="{{ . | relURL }}"
-                 alt="{{ $.Params.image_alt | default (printf "%s visual overview" $.Title) }}"
+                 alt="{{ printf "%s visual overview" $.Title }}"
                  width="960"
                  height="540">
           {{- end }}
@@ -37,12 +37,6 @@
                   <dd>{{ . }}</dd>
                 </div>
               {{- end }}
-              {{- with .Params.role }}
-                <div class="meta-list__item">
-                  <dt>Role</dt>
-                  <dd>{{ . }}</dd>
-                </div>
-              {{- end }}
               {{- with .Params.technologies }}
                 <div class="meta-list__item">
                   <dt>Technologies</dt>
@@ -57,24 +51,12 @@
               {{- end }}
             </dl>
 
-            {{- if or .Params.repo_url .Params.demo_url }}
-              <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 0.6rem;">
-                {{- with .Params.repo_url }}
-                  {{- partial "button.html" (dict "text" "View GitHub Repository" "url" . "variant" "primary" "size" "sm" "external" true) -}}
-                {{- end }}
-                {{- with .Params.demo_url }}
-                  {{- partial "button.html" (dict "text" "Live Demo" "url" . "variant" "secondary" "size" "sm" "external" true) -}}
-                {{- end }}
+            {{- with .Params.repo_url }}
+              <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border);">
+                {{- partial "button.html" (dict "text" "View GitHub Repository" "url" . "variant" "primary" "size" "sm" "external" true) -}}
               </div>
             {{- end }}
           </div>
-
-          {{- with .Params.verified_achievement }}
-            <div class="callout-box">
-              <h3 class="callout-box__title">{{ .title }}</h3>
-              <p class="callout-box__text">{{ .description }}</p>
-            </div>
-          {{- end }}
 
           <div>
             {{- partial "button.html" (dict "text" "← All Projects" "url" ("/projects/" | relURL) "variant" "secondary" "size" "sm") -}}

@@ -1,23 +1,19 @@
 {{ define "main" }}
-  {{- partial "hero.html" . -}}
+  {{- $sections := split .Content "<hr>" -}}
 
-  <!-- Professional Highlights -->
-  <section class="section section--alt section--compact" aria-labelledby="highlights-heading">
-    <div class="container">
-      <h2 id="highlights-heading" class="sr-only">Professional Highlights</h2>
-      <div class="highlights-grid">
-        {{- range .Params.highlights }}
-          <article class="highlight-card reveal">
-            <span class="highlight-card__label">{{ .label }}</span>
-            <h3 class="highlight-card__title">{{ .title }}</h3>
-            <p class="highlight-card__meta">{{ .meta }}</p>
-          </article>
-        {{- end }}
+  {{- if ge (len $sections) 1 -}}
+    {{- partial "hero.html" (dict "heroHTML" (index $sections 0) "site" .Site) -}}
+  {{- end -}}
+
+  {{- if ge (len $sections) 2 -}}
+    <section class="section section--alt section--compact" aria-label="Professional Highlights">
+      <div class="container md-highlights reveal">
+        {{ index $sections 1 | safeHTML }}
       </div>
-    </div>
-  </section>
+    </section>
+  {{- end -}}
 
-  <!-- Featured Projects -->
+  <!-- Featured Projects (dynamically from content/projects/) -->
   <section class="section" aria-labelledby="featured-projects-heading">
     <div class="container">
       {{- partial "section-heading.html" (dict
@@ -37,42 +33,37 @@
     </div>
   </section>
 
-  <!-- Technology Overview -->
-  <section class="section section--alt" aria-labelledby="tech-overview-heading">
-    <div class="container">
-      {{- partial "section-heading.html" (dict
-          "eyebrow" "Technical Stack"
-          "title" "Technology Overview"
-          "subtitle" "Core languages, web frameworks, AI concepts, and engineering tools across my academic and project work."
-      ) -}}
-
-      <div class="grid-2">
-        {{- range .Params.tech_groups }}
-          <div class="tech-group reveal">
-            <h3 class="tech-group__title">{{ .category }}</h3>
-            <div class="tech-group__list">
-              {{- range .items }}
-                {{- partial "tech-badge.html" (dict "name" .) -}}
-              {{- end }}
-            </div>
+  {{- if ge (len $sections) 3 -}}
+    {{- $techParts := split (index $sections 2) "<h3" -}}
+    <section class="section section--alt" aria-label="Technology Overview">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__main">
+            <span class="section-heading__eyebrow">Technical Stack</span>
+            {{ index $techParts 0 | safeHTML }}
           </div>
-        {{- end }}
-      </div>
-    </div>
-  </section>
+        </div>
 
-  <!-- Closing Section -->
-  <section class="section" aria-labelledby="closing-cta-heading">
-    <div class="container">
-      <div class="cta-band reveal">
-        <div>
-          <h2 id="closing-cta-heading" class="cta-band__title">{{ .Params.closing.title }}</h2>
-          <p class="cta-band__desc">{{ .Params.closing.description }}</p>
-        </div>
-        <div>
-          {{- partial "button.html" (dict "text" .Params.closing.cta_text "url" (.Params.closing.cta_url | relURL) "variant" "primary") -}}
+        <div class="grid-2 md-tech-grid">
+          {{- range after 1 $techParts }}
+            <article class="tech-group reveal">
+              {{ printf "<h3%s" . | safeHTML }}
+            </article>
+          {{- end }}
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  {{- end -}}
+
+  {{- if ge (len $sections) 4 -}}
+    <section class="section" aria-label="Call to Action">
+      <div class="container">
+        <div class="cta-band cta-band--gradient reveal">
+          <div class="cta-band__md">
+            {{ index $sections 3 | safeHTML }}
+          </div>
+        </div>
+      </div>
+    </section>
+  {{- end -}}
 {{ end }}

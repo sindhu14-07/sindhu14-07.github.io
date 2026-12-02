@@ -1,23 +1,13 @@
 ---
 title: "SQLBuilder"
 date: 2026-06-15T00:00:00+05:30
-draft: false
 weight: 2
 featured: true
 category: "Java Development / Database Technology"
 summary: "SQLBuilder explores a structured approach to SQL query construction and database interaction in Java."
-technologies:
-  - "Java"
-  - "PostgreSQL"
-  - "JDBC"
-  - "Docker"
+technologies: ["Java", "PostgreSQL", "JDBC", "Docker"]
 image: "/images/projects/sqlbuilder-architecture.svg"
-image_alt: "SQLBuilder layered Java and JDBC query construction architecture diagram"
 repo_url: ""
-role: "Java & Database Developer"
-verified_achievement:
-  title: "Java AI Meetup – EPAM"
-  description: "Presented the SQLBuilder project at the Java AI Meetup organized by TNJUG (Tamil Nadu Java User Group) and BlrJUG (Bangalore Java User Group) at EPAM."
 ---
 
 ## Project Overview
@@ -26,9 +16,11 @@ SQLBuilder explores a structured approach to SQL query construction and database
 
 *Note: SQLBuilder is an independent Java database engineering project and is not affiliated with or part of the official JDK.*
 
-## Project Architecture
+## Verified Community Presentation
 
-The architecture separates query composition from JDBC connection and execution lifecycle management:
+> **Java AI Meetup – EPAM (TNJUG & BlrJUG):** Presented the SQLBuilder project at the Java AI Meetup organized by Tamil Nadu Java User Group (TNJUG) and Bangalore Java User Group (BlrJUG) at EPAM.
+
+## Project Architecture
 
 1. **Query Builder Layer:** Composes structured SQL clauses (`SELECT`, `FROM`, `WHERE`, `ORDER BY`, parameter bindings) using readable Java method chains.
 2. **Parameter & Binding Layer:** Keeps user inputs separated from SQL structure to support parameterized `PreparedStatement` execution.
@@ -41,10 +33,8 @@ Working directly with raw JDBC often leads to repetitive boilerplate for connect
 
 ## Code Snippets
 
-> Editable section for verified project code excerpts from SQLBuilder. Below is a structural placeholder illustrating the query-builder concept in Java with JDBC and PostgreSQL:
-
 ```java
-// Illustrative structure — replace with exact SQLBuilder API snippet
+// Illustrative structure — replace with verified SQLBuilder API snippet
 String sql = SqlQuery.select("id", "name", "email")
     .from("customers")
     .where("active = ?")
@@ -63,10 +53,6 @@ try (PreparedStatement stmt = connection.prepareStatement(sql)) {
 
 > Space reserved for terminal output, query execution traces, Docker PostgreSQL setup, and meetup presentation slides.
 
-## Community Presentation
-
-As a verified community milestone associated with this project, **SQLBuilder** was presented at the **Java AI Meetup at EPAM**, organized jointly by **TNJUG** and **BlrJUG**, sharing the motivation, architecture, and Java + PostgreSQL database interaction concepts with fellow Java developers.
-
 ## Learning Outcomes
 
 - Deepened understanding of JDBC internals, `PreparedStatement` lifecycle, and safe parameterized query execution.
@@ -76,4 +62,4 @@ As a verified community milestone associated with this project, **SQLBuilder** w
 
 ## GitHub Repository
 
-> Repository link placeholder — add the verified public GitHub repository URL in `content/projects/sqlbuilder.md` (`repo_url`) when ready to link directly.
+> Editable space for the verified public GitHub repository URL (`repo_url`).

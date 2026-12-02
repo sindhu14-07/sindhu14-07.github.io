@@ -1,21 +1,13 @@
 ---
 title: "HenAura"
 date: 2026-09-08T00:00:00+05:30
-draft: false
 weight: 1
 featured: true
 category: "Full-Stack Web Application"
 summary: "HenAura is a full-stack poultry management web application designed to streamline customer management, egg sales, payments, NECC rate tracking, billing and reporting."
-technologies:
-  - "React.js"
-  - "Node.js"
-  - "PostgreSQL"
-  - "Express"
-  - "Prisma"
+technologies: ["React.js", "Node.js", "PostgreSQL", "Express", "Prisma"]
 image: "/images/projects/henaura-architecture.svg"
-image_alt: "HenAura full-stack architecture diagram showing React frontend, Node.js API, and PostgreSQL database"
 repo_url: "https://github.com/sindhu14-07/Henaura"
-role: "Full-Stack Developer"
 ---
 
 ## Project Overview
@@ -33,7 +25,7 @@ Managing poultry and egg distribution manually across notebooks or disconnected 
 - Track incoming payments and maintain accurate, auditable customer balances.
 - Provide clear reporting and billing visibility for day-to-day distribution operations.
 
-## Key Features
+## Features
 
 - **Customer Management:** Maintain customer profiles, search and filter records, and review transaction ledgers and outstanding balances.
 - **Egg Sales Management:** Record tray-based egg sales tied to NECC rates and transaction adjustments.
@@ -43,8 +35,6 @@ Managing poultry and egg distribution manually across notebooks or disconnected 
 - **Reporting:** Sales and payment summaries with date filtering, outstanding balance reports, overdue customer views, and Excel exports.
 
 ## Technology Architecture
-
-HenAura follows a layered client-server architecture:
 
 - **Frontend (`apps/web`):** React 18 application built with Vite, structured around modular UI components, route-level pages, and form validation.
 - **Backend (`apps/api`):** Node.js and Express REST API with authentication middleware, role-based access control, validation, and service-layer business logic.
@@ -68,9 +58,9 @@ HenAura follows a layered client-server architecture:
 - Structuring a React.js + Node.js monorepo (`apps/web` and `apps/api`) with clean separation between routes, middleware, and business services.
 - Implementing practical authentication, role-based authorization, and Excel/statement reporting in a full-stack application.
 
-## Screenshots & Visuals
+## Screenshots
 
-> Space reserved for application UI screenshots (Dashboard, Sales Entry, Customer Ledger, and Reports). Currently displaying the system architecture diagram above.
+> Space reserved for application UI screenshots (Dashboard, Sales Entry, Customer Ledger, and Reports).
 
 ## Repository
 

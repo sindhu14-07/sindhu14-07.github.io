@@ -6,26 +6,16 @@ weight: 10
 featured: false
 category: "Software Development"
 summary: "Brief one-sentence overview of the project and its purpose."
-technologies:
-  - "Technology 1"
-  - "Technology 2"
+technologies: ["Technology 1", "Technology 2"]
 image: "/images/projects/project-placeholder.svg"
-image_alt: "Architecture diagram for {{ replace .Name "-" " " | title }}"
 repo_url: ""
-demo_url: ""
-role: ""
-highlights: []
 ---
 
 ## Project Overview
 
 Describe the project context, motivation, and scope.
 
-## Problem Statement
-
-Outline the practical problem this project addresses.
-
-## Key Features
+## Features
 
 - Feature one
 - Feature two

@@ -1,86 +1,98 @@
 {{ define "main" }}
+  {{- $sections := split .Content "<hr>" -}}
+
   <section class="page-header">
     <div class="container">
       {{- partial "breadcrumbs.html" . -}}
-      <span class="page-header__eyebrow">{{ .Params.eyebrow | default "Journey & Recognition" }}</span>
+      <span class="page-header__eyebrow">Journey &amp; Recognition</span>
       <h1 class="page-header__title">{{ .Title }}</h1>
-      {{- with .Params.lead }}
-        <p class="page-header__lead">{{ . }}</p>
-      {{- end }}
-    </div>
-  </section>
-
-  <!-- Internship Experience -->
-  <section class="section">
-    <div class="container">
-      {{- partial "section-heading.html" (dict
-          "eyebrow" "Industry Experience"
-          "title" "Software Engineering Internship"
-          "subtitle" "Practical engineering collaboration, UI development, and automated testing in a team environment."
-      ) -}}
-      {{- partial "timeline.html" (dict "items" .Params.internships) -}}
-    </div>
-  </section>
-
-  <!-- Technical Achievements -->
-  <section class="section section--alt">
-    <div class="container">
-      {{- partial "section-heading.html" (dict
-          "eyebrow" "Community & Hackathons"
-          "title" "Technical Achievements"
-          "subtitle" "Conferences, developer meetups, and national-level competitions."
-      ) -}}
-
-      <div class="grid-2" style="margin-bottom: 2.5rem;">
-        {{- range .Params.achievements }}
-          {{- partial "achievement-card.html" . -}}
-        {{- end }}
-      </div>
-
-      <h3 style="margin-bottom: 1.25rem;">Event Timeline</h3>
-      {{- partial "timeline.html" (dict "items" .Params.event_timeline) -}}
-    </div>
-  </section>
-
-  <!-- Leadership & Community -->
-  <section class="section">
-    <div class="container">
-      {{- partial "section-heading.html" (dict
-          "eyebrow" "Campus & Professional Bodies"
-          "title" "Leadership and Community"
-          "subtitle" "Active participation across student clubs, service organizations, and technical societies."
-      ) -}}
-
-      <div class="grid-3">
-        {{- range .Params.leadership }}
-          <article class="achievement-card reveal">
-            <div class="achievement-card__top">
-              <span class="achievement-card__badge">{{ .position }}</span>
-              <span class="achievement-card__year">{{ .duration }}</span>
-            </div>
-            <h3 class="achievement-card__title">{{ .organization }}</h3>
-            <p class="achievement-card__desc">{{ .description }}</p>
-          </article>
-        {{- end }}
+      <div class="page-header__lead">
+        {{ index $sections 0 | safeHTML }}
       </div>
     </div>
   </section>
 
-  <!-- Key Strengths -->
-  <section class="section section--alt section--compact">
-    <div class="container">
-      {{- partial "section-heading.html" (dict
-          "eyebrow" "Core Competencies"
-          "title" "Key Strengths"
-      ) -}}
-      <div class="tags-wrap">
-        {{- range .Params.strengths }}
-          <span class="strength-tag">
-            <span class="strength-tag__dot" aria-hidden="true"></span>
-            <span>{{ . }}</span>
-          </span>
-        {{- end }}
+  {{- if ge (len $sections) 2 -}}
+    {{- $internParts := split (index $sections 1) "<h3" -}}
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__main">
+            <span class="section-heading__eyebrow">Industry Experience</span>
+            {{ index $internParts 0 | safeHTML }}
+          </div>
+        </div>
+
+        <div class="timeline">
+          {{- range after 1 $internParts }}
+            <article class="timeline-item reveal">
+              {{ printf "<h3%s" . | safeHTML }}
+            </article>
+          {{- end }}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  {{- end -}}
+
+  {{- if ge (len $sections) 3 -}}
+    {{- $achParts := split (index $sections 2) "<h3" -}}
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__main">
+            <span class="section-heading__eyebrow">Community &amp; Hackathons</span>
+            {{ index $achParts 0 | safeHTML }}
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 2.5rem;">
+          {{- range after 1 $achParts }}
+            <article class="achievement-card reveal">
+              {{ printf "<h3%s" . | safeHTML }}
+            </article>
+          {{- end }}
+        </div>
+
+        <h3 style="margin-bottom: 1.25rem;">Event Timeline</h3>
+        <div class="timeline">
+          {{- range after 1 $achParts }}
+            <article class="timeline-item reveal">
+              {{ printf "<h3%s" . | safeHTML }}
+            </article>
+          {{- end }}
+        </div>
+      </div>
+    </section>
+  {{- end -}}
+
+  {{- if ge (len $sections) 4 -}}
+    {{- $leadParts := split (index $sections 3) "<h3" -}}
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-heading__main">
+            <span class="section-heading__eyebrow">Campus &amp; Professional Bodies</span>
+            {{ index $leadParts 0 | safeHTML }}
+          </div>
+        </div>
+
+        <div class="grid-3">
+          {{- range after 1 $leadParts }}
+            <article class="achievement-card reveal">
+              {{ printf "<h3%s" . | safeHTML }}
+            </article>
+          {{- end }}
+        </div>
+      </div>
+    </section>
+  {{- end -}}
+
+  {{- if ge (len $sections) 5 -}}
+    <section class="section section--alt section--compact">
+      <div class="container md-badges reveal">
+        <span class="section-heading__eyebrow">Core Competencies</span>
+        {{ index $sections 4 | safeHTML }}
+      </div>
+    </section>
+  {{- end -}}
 {{ end }}

@@ -4,6 +4,40 @@
   document.documentElement.classList.add("js-enabled");
 
   /* ------------------------------------------------------------------------
+     Top Scroll Progress Bar
+     ------------------------------------------------------------------------ */
+  var prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReducedMotion) {
+    var progressBar = document.createElement("div");
+    progressBar.className = "scroll-progress";
+    progressBar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(progressBar);
+
+    var updateProgress = function () {
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    };
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* ------------------------------------------------------------------------
+     Ensure PDF Resume Links Download Cleanly
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('a[href$=".pdf"]').forEach(function (link) {
+    if (!link.hasAttribute("download")) {
+      link.setAttribute("download", "");
+    }
+  });
+
+  /* ------------------------------------------------------------------------
      Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   var toggleBtn = document.querySelector("[data-nav-toggle]");
@@ -40,12 +74,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     Lightweight Scroll Reveal (Respects prefers-reduced-motion)
+     Staggered Scroll Reveal (Respects prefers-reduced-motion)
      ------------------------------------------------------------------------ */
   var revealElements = document.querySelectorAll(".reveal");
-  var prefersReducedMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (revealElements.length > 0) {
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
@@ -53,6 +84,13 @@
         el.classList.add("is-visible");
       });
     } else {
+      // Add subtle stagger delay for sibling cards inside grids/timelines
+      document.querySelectorAll(".grid-2, .grid-3, .interest-grid, .timeline").forEach(function (group) {
+        group.querySelectorAll(":scope > .reveal").forEach(function (item, idx) {
+          item.style.transitionDelay = Math.min(idx * 70, 280) + "ms";
+        });
+      });
+
       var observer = new IntersectionObserver(
         function (entries, obs) {
           entries.forEach(function (entry) {

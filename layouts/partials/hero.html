@@ -1,34 +1,24 @@
-{{- $hero := .Params.hero -}}
+{{- $heroHTML := .heroHTML -}}
 <section class="hero">
+  <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+
   <div class="container hero__grid">
-    <div class="hero__content">
-      <span class="hero__eyebrow">{{ $hero.eyebrow }}</span>
-      <h1 class="hero__title">{{ $hero.title }}</h1>
-      <p class="hero__description">{{ $hero.description }}</p>
-
-      <div class="hero__roles" aria-label="Professional roles">
-        {{- range $hero.roles }}
-          <span class="hero__role-tag">{{ . }}</span>
-        {{- end }}
-      </div>
-
-      <div class="hero__actions">
-        {{- partial "button.html" (dict "text" $hero.primary_cta.text "url" ($hero.primary_cta.url | relURL) "variant" "primary") -}}
-        {{- partial "button.html" (dict "text" $hero.secondary_cta.text "url" ($hero.secondary_cta.url | relURL) "variant" "secondary" "download" true) -}}
-      </div>
+    <div class="hero__content hero__md">
+      {{ $heroHTML | safeHTML }}
     </div>
 
-    <div class="hero__visual reveal">
+    <div class="hero__visual">
       <div class="hero__frame">
         <div class="hero__frame-accent" aria-hidden="true"></div>
         <img class="hero__illustration"
-             src="{{ $hero.illustration | relURL }}"
-             alt="{{ $hero.illustration_alt }}"
+             src="{{ "/images/hero-architecture.svg" | relURL }}"
+             alt="Clean geometric software architecture illustration for Sindhu D"
              width="520"
              height="420">
         <div class="hero__caption">
-          <span><strong>{{ .Site.Params.author }}</strong> &middot; B.E. CSE (2024&ndash;2028)</span>
-          <span>{{ .Site.Params.location }}</span>
+          <span><strong>{{ .site.Params.author }}</strong> &middot; B.E. CSE (2024&ndash;2028)</span>
+          <span>{{ .site.Params.location }}</span>
         </div>
       </div>
     </div>
