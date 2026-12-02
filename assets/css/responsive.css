@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Responsive Breakpoints (Laptop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__grid {
+    gap: 2.5rem;
+  }
+
+  .project-detail__layout {
+    grid-template-columns: minmax(0, 1.75fr) minmax(240px, 0.95fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-py: 3.5rem;
+    --section-py-sm: 2.75rem;
+  }
+
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding-top: 3rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .hero__visual {
+    max-width: 460px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .interest-grid,
+  .contact-grid,
+  .project-detail__layout,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-sidebar {
+    position: static;
+  }
+
+  .cta-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem 1.75rem;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --container-pad: 1.125rem;
+    --section-py: 2.75rem;
+    --section-py-sm: 2.25rem;
+  }
+
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .timeline {
+    padding-left: 1.4rem;
+  }
+
+  .timeline-item::before {
+    left: -1.4rem;
+  }
+
+  .form-card,
+  .timeline-item,
+  .card {
+    padding: 1.25rem;
+  }
+
+  .cta-band {
+    padding: 1.65rem 1.35rem;
+  }
+}

@@ -1,0 +1,16 @@
+<div class="section-heading">
+  <div class="section-heading__main">
+    {{- with .eyebrow }}
+      <span class="section-heading__eyebrow">{{ . }}</span>
+    {{- end }}
+    <h2 class="section-heading__title">{{ .title }}</h2>
+    {{- with .subtitle }}
+      <p class="section-heading__subtitle">{{ . }}</p>
+    {{- end }}
+  </div>
+  {{- if and .actionText .actionURL }}
+    <div>
+      {{- partial "button.html" (dict "text" .actionText "url" (.actionURL | relURL) "variant" "secondary" "size" "sm") -}}
+    </div>
+  {{- end }}
+</div>

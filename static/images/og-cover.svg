@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#123B70"/>
+  <rect x="72" y="84" width="1056" height="462" rx="12" fill="#F5F8FC" stroke="#E2EAF3" stroke-width="2"/>
+  <rect x="128" y="148" width="64" height="64" rx="10" fill="#123B70"/>
+  <text x="160" y="190" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">SD</text>
+  <text x="128" y="275" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700" fill="#123B70">Sindhu D</text>
+  <text x="128" y="330" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500" fill="#246BCE">Software Developer | Full-Stack Developer | Technology Enthusiast</text>
+  <text x="128" y="395" font-family="Inter, Arial, sans-serif" font-size="22" fill="#64748B">Computer Science &amp; Engineering · Kongu Engineering College</text>
+  <rect x="128" y="445" width="320" height="44" rx="6" fill="#EAF2FC"/>
+  <text x="288" y="473" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" fill="#123B70">sindhu14-07.github.io</text>
+</svg>

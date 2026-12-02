@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Project architecture placeholder">
+  <rect width="640" height="360" fill="#F5F8FC"/>
+  <rect x="36" y="36" width="568" height="288" rx="8" fill="#FFFFFF" stroke="#E2EAF3" stroke-width="1.5"/>
+  <rect x="235" y="136" width="170" height="36" rx="6" fill="#EAF2FC"/>
+  <text x="320" y="159" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#123B70">PROJECT PREVIEW</text>
+  <text x="320" y="202" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748B">Replace with verified project screenshot or diagram</text>
+</svg>

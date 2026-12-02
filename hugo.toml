@@ -1,0 +1,67 @@
+baseURL = 'https://sindhu14-07.github.io/'
+locale = 'en-us'
+title = 'Sindhu D | Software Developer & Full-Stack Portfolio'
+enableRobotsTXT = true
+enableEmoji = false
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  author = 'Sindhu D'
+  tagline = 'Software Developer | Full-Stack Developer | Technology Enthusiast'
+  description = 'Personal portfolio of Sindhu D, Computer Science and Engineering undergraduate at Kongu Engineering College. Projects in full-stack development, Java database engineering, and modern AI.'
+  email = 'sindhudhanasekaran8@gmail.com'
+  linkedin = 'https://linkedin.com/in/sindhu-dhanasekaran-6278653b2'
+  github = 'https://github.com/sindhu14-07'
+  location = 'Erode, Tamil Nadu, India'
+  resumeURL = '/resume.pdf'
+  ogImage = '/images/og-cover.svg'
+  # Set a Formspree or Web3Forms endpoint URL to enable direct form submission,
+  # e.g. 'https://formspree.io/f/your-form-id'
+  formEndpoint = ''
+
+[menu]
+  [[menu.main]]
+    identifier = 'home'
+    name = 'Home'
+    pageRef = '/'
+    url = '/'
+    weight = 1
+  [[menu.main]]
+    identifier = 'about'
+    name = 'About'
+    pageRef = '/about'
+    url = '/about/'
+    weight = 2
+  [[menu.main]]
+    identifier = 'projects'
+    name = 'Projects'
+    pageRef = '/projects'
+    url = '/projects/'
+    weight = 3
+  [[menu.main]]
+    identifier = 'experience'
+    name = 'Experience & Achievements'
+    pageRef = '/experience'
+    url = '/experience/'
+    weight = 4
+  [[menu.main]]
+    identifier = 'contact'
+    name = 'Contact'
+    pageRef = '/contact'
+    url = '/contact/'
+    weight = 5
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    style = 'github'
+    lineNos = false
+    noClasses = true
+    tabWidth = 2
+
+[sitemap]
+  changefreq = 'monthly'
+  filename = 'sitemap.xml'
+  priority = 0.7

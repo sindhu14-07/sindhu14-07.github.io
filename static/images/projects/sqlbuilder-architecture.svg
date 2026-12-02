@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="SQLBuilder Java and JDBC architecture diagram">
+  <defs>
+    <pattern id="sg" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2EAF3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#F5F8FC"/>
+  <rect width="640" height="360" fill="url(#sg)"/>
+
+  <!-- Header badge -->
+  <rect x="36" y="28" width="210" height="28" rx="4" fill="#EAF2FC" stroke="#CBD8E8"/>
+  <text x="141" y="46" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#123B70">SQLBUILDER · JAVA &amp; JDBC</text>
+
+  <!-- Layered architecture blocks -->
+  <rect x="44" y="84" width="320" height="58" rx="6" fill="#FFFFFF" stroke="#246BCE" stroke-width="1.5"/>
+  <text x="64" y="108" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#123B70">1. Structured Query Builder API</text>
+  <text x="64" y="128" font-family="Inter, Arial, sans-serif" font-size="11" fill="#64748B">Composable SELECT, WHERE, ORDER BY clauses in Java</text>
+
+  <line x1="204" y1="142" x2="204" y2="162" stroke="#246BCE" stroke-width="2"/>
+  <polygon points="199,160 204,168 209,160" fill="#246BCE"/>
+
+  <rect x="44" y="168" width="320" height="58" rx="6" fill="#FFFFFF" stroke="#123B70" stroke-width="1.5"/>
+  <text x="64" y="192" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#123B70">2. JDBC Parameter &amp; Execution Layer</text>
+  <text x="64" y="212" font-family="Inter, Arial, sans-serif" font-size="11" fill="#64748B">PreparedStatement binding &amp; clean database interaction</text>
+
+  <line x1="204" y1="226" x2="204" y2="246" stroke="#246BCE" stroke-width="2"/>
+  <polygon points="199,244 204,252 209,244" fill="#246BCE"/>
+
+  <rect x="44" y="252" width="320" height="58" rx="6" fill="#123B70"/>
+  <text x="64" y="276" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">3. PostgreSQL Database (Docker)</text>
+  <text x="64" y="296" font-family="Inter, Arial, sans-serif" font-size="11" fill="#EAF2FC">Containerized relational execution &amp; verification</text>
+
+  <!-- Right side code preview panel -->
+  <rect x="394" y="84" width="208" height="226" rx="8" fill="#FFFFFF" stroke="#E2EAF3" stroke-width="1.5"/>
+  <rect x="394" y="84" width="208" height="32" rx="8" fill="#EAF2FC"/>
+  <text x="412" y="104" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#123B70">Query Composition</text>
+  <text x="412" y="142" font-family="monospace" font-size="10.5" fill="#123B70">SqlQuery.select("id")</text>
+  <text x="412" y="162" font-family="monospace" font-size="10.5" fill="#246BCE">  .from("records")</text>
+  <text x="412" y="182" font-family="monospace" font-size="10.5" fill="#246BCE">  .where("active = ?")</text>
+  <text x="412" y="202" font-family="monospace" font-size="10.5" fill="#246BCE">  .orderBy("id ASC")</text>
+  <text x="412" y="222" font-family="monospace" font-size="10.5" fill="#123B70">  .build();</text>
+
+  <rect x="412" y="246" width="172" height="44" rx="4" fill="#F5F8FC" stroke="#E2EAF3"/>
+  <text x="424" y="265" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="600" fill="#123B70">Java AI Meetup · EPAM</text>
+  <text x="424" y="280" font-family="Inter, Arial, sans-serif" font-size="9.5" fill="#64748B">TNJUG &amp; BlrJUG</text>
+</svg>

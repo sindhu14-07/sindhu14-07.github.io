@@ -1,0 +1,44 @@
+<article class="project-card reveal">
+  <a class="project-card__media" href="{{ .RelPermalink }}" aria-label="View {{ .Title }} project details">
+    {{- $img := .Params.image | default "/images/projects/project-placeholder.svg" -}}
+    <img class="project-card__img"
+         src="{{ $img | relURL }}"
+         alt="{{ .Params.image_alt | default (printf "%s preview" .Title) }}"
+         loading="lazy"
+         width="640"
+         height="360">
+  </a>
+
+  <div class="project-card__body">
+    {{- with .Params.category }}
+      <span class="project-card__category">{{ . }}</span>
+    {{- end }}
+
+    <h3 class="project-card__title">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h3>
+
+    <p class="project-card__summary">{{ .Params.summary | default .Summary }}</p>
+
+    {{- with .Params.technologies }}
+      <div class="project-card__tech" aria-label="Technologies used">
+        {{- range . }}
+          {{- partial "tech-badge.html" (dict "name" .) -}}
+        {{- end }}
+      </div>
+    {{- end }}
+
+    <div class="project-card__footer">
+      <a class="project-card__link" href="{{ .RelPermalink }}">
+        <span>View Details</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      {{- with .Params.repo_url }}
+        <a class="project-card__repo" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+      {{- end }}
+    </div>
+  </div>
+</article>

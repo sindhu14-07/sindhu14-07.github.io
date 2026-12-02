@@ -1,0 +1,28 @@
+{{ define "main" }}
+  <section class="page-header">
+    <div class="container">
+      {{- partial "breadcrumbs.html" . -}}
+      <span class="page-header__eyebrow">{{ .Params.eyebrow | default "Portfolio" }}</span>
+      <h1 class="page-header__title">{{ .Title }}</h1>
+      {{- with .Params.lead }}
+        <p class="page-header__lead">{{ . }}</p>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {{- if .Content }}
+        <div class="prose" style="margin-bottom: 2.25rem; max-width: 48rem;">
+          {{ .Content }}
+        </div>
+      {{- end }}
+
+      <div class="grid-2">
+        {{- range .Pages.ByWeight }}
+          {{- partial "project-card.html" . -}}
+        {{- end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

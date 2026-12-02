@@ -1,0 +1,78 @@
+{{ define "main" }}
+  {{- partial "hero.html" . -}}
+
+  <!-- Professional Highlights -->
+  <section class="section section--alt section--compact" aria-labelledby="highlights-heading">
+    <div class="container">
+      <h2 id="highlights-heading" class="sr-only">Professional Highlights</h2>
+      <div class="highlights-grid">
+        {{- range .Params.highlights }}
+          <article class="highlight-card reveal">
+            <span class="highlight-card__label">{{ .label }}</span>
+            <h3 class="highlight-card__title">{{ .title }}</h3>
+            <p class="highlight-card__meta">{{ .meta }}</p>
+          </article>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="section" aria-labelledby="featured-projects-heading">
+    <div class="container">
+      {{- partial "section-heading.html" (dict
+          "eyebrow" "Selected Engineering Work"
+          "title" "Featured Projects"
+          "subtitle" "Full-stack web applications and database engineering projects built with clean architecture and practical problem-solving."
+          "actionText" "View All Projects"
+          "actionURL" "/projects/"
+      ) -}}
+
+      {{- $projects := where (where .Site.RegularPages "Section" "projects") "Params.featured" true -}}
+      <div class="grid-2">
+        {{- range $projects.ByWeight }}
+          {{- partial "project-card.html" . -}}
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Overview -->
+  <section class="section section--alt" aria-labelledby="tech-overview-heading">
+    <div class="container">
+      {{- partial "section-heading.html" (dict
+          "eyebrow" "Technical Stack"
+          "title" "Technology Overview"
+          "subtitle" "Core languages, web frameworks, AI concepts, and engineering tools across my academic and project work."
+      ) -}}
+
+      <div class="grid-2">
+        {{- range .Params.tech_groups }}
+          <div class="tech-group reveal">
+            <h3 class="tech-group__title">{{ .category }}</h3>
+            <div class="tech-group__list">
+              {{- range .items }}
+                {{- partial "tech-badge.html" (dict "name" .) -}}
+              {{- end }}
+            </div>
+          </div>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Section -->
+  <section class="section" aria-labelledby="closing-cta-heading">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2 id="closing-cta-heading" class="cta-band__title">{{ .Params.closing.title }}</h2>
+          <p class="cta-band__desc">{{ .Params.closing.description }}</p>
+        </div>
+        <div>
+          {{- partial "button.html" (dict "text" .Params.closing.cta_text "url" (.Params.closing.cta_url | relURL) "variant" "primary") -}}
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

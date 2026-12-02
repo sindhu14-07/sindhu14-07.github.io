@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <section class="page-header">
+    <div class="container">
+      {{- partial "breadcrumbs.html" . -}}
+      {{- with .Params.eyebrow }}
+        <span class="page-header__eyebrow">{{ . }}</span>
+      {{- end }}
+      <h1 class="page-header__title">{{ .Title }}</h1>
+      {{- with .Params.lead }}
+        <p class="page-header__lead">{{ . }}</p>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      {{ .Content }}
+    </div>
+  </section>
+{{ end }}

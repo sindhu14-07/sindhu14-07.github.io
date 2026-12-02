@@ -1,0 +1,9 @@
+{{- $variant := .variant | default "primary" -}}
+{{- $size := .size | default "" -}}
+{{- $classes := printf "btn btn--%s%s" $variant (cond (ne $size "") (printf " btn--%s" $size) "") -}}
+<a class="{{ $classes }}"
+   href="{{ .url }}"
+   {{- if .external }} target="_blank" rel="noopener noreferrer"{{- end }}
+   {{- if .download }} download{{- end }}>
+  <span>{{ .text }}</span>
+</a>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="HenAura full-stack architecture diagram">
+  <defs>
+    <pattern id="hg" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2EAF3" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#F5F8FC"/>
+  <rect width="640" height="360" fill="url(#hg)"/>
+
+  <!-- Header badge -->
+  <rect x="36" y="28" width="190" height="28" rx="4" fill="#EAF2FC" stroke="#CBD8E8"/>
+  <text x="131" y="46" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#123B70">HENAURA ARCHITECTURE</text>
+
+  <!-- Node 1: React Frontend -->
+  <rect x="36" y="88" width="166" height="176" rx="8" fill="#FFFFFF" stroke="#246BCE" stroke-width="1.5"/>
+  <rect x="36" y="88" width="166" height="34" rx="8" fill="#EAF2FC"/>
+  <text x="119" y="109" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#123B70">React.js Web UI</text>
+  <text x="52" y="146" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Sales Entry</text>
+  <text x="52" y="168" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Customer Ledgers</text>
+  <text x="52" y="190" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Payment Tracking</text>
+  <text x="52" y="212" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• NECC Rate View</text>
+  <text x="52" y="234" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Billing &amp; Reports</text>
+
+  <!-- Arrow 1 -->
+  <line x1="202" y1="176" x2="236" y2="176" stroke="#246BCE" stroke-width="2"/>
+  <polygon points="236,171 246,176 236,181" fill="#246BCE"/>
+
+  <!-- Node 2: Node.js API -->
+  <rect x="246" y="88" width="166" height="176" rx="8" fill="#FFFFFF" stroke="#123B70" stroke-width="1.5"/>
+  <rect x="246" y="88" width="166" height="34" rx="8" fill="#123B70"/>
+  <text x="329" y="109" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Node.js + Express</text>
+  <text x="262" y="146" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• JWT Auth &amp; RBAC</text>
+  <text x="262" y="168" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Atomic Balance</text>
+  <text x="262" y="190" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• FIFO Overdue</text>
+  <text x="262" y="212" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Idempotent Writes</text>
+  <text x="262" y="234" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Excel Reporting</text>
+
+  <!-- Arrow 2 -->
+  <line x1="412" y1="176" x2="446" y2="176" stroke="#246BCE" stroke-width="2"/>
+  <polygon points="446,171 456,176 446,181" fill="#246BCE"/>
+
+  <!-- Node 3: PostgreSQL -->
+  <rect x="456" y="88" width="148" height="176" rx="8" fill="#FFFFFF" stroke="#E2EAF3" stroke-width="1.5"/>
+  <rect x="456" y="88" width="148" height="34" rx="8" fill="#EAF2FC"/>
+  <text x="530" y="109" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#123B70">PostgreSQL</text>
+  <text x="472" y="146" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Prisma ORM</text>
+  <text x="472" y="168" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Customers</text>
+  <text x="472" y="190" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Sales &amp; Ledger</text>
+  <text x="472" y="212" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• NECC Rates</text>
+  <text x="472" y="234" font-family="Inter, Arial, sans-serif" font-size="11" fill="#263445">• Audit Logs</text>
+
+  <!-- Footer bar -->
+  <rect x="36" y="292" width="568" height="40" rx="6" fill="#FFFFFF" stroke="#E2EAF3"/>
+  <text x="54" y="316" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#64748B">Poultry &amp; Egg Distribution Management · React.js · Node.js · PostgreSQL</text>
+</svg>

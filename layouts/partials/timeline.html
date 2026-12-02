@@ -1,0 +1,38 @@
+<div class="timeline">
+  {{- range .items }}
+    <article class="timeline-item reveal">
+      <div class="timeline-item__header">
+        <h3 class="timeline-item__title">{{ .title }}</h3>
+        {{- with .period }}
+          <span class="timeline-item__period">{{ . }}</span>
+        {{- end }}
+      </div>
+
+      {{- if or .organization .location .extra }}
+        <div class="timeline-item__meta">
+          {{- with .organization }}
+            <span class="timeline-item__org">{{ . }}</span>
+          {{- end }}
+          {{- with .location }}
+            <span>{{ . }}</span>
+          {{- end }}
+          {{- with .extra }}
+            <span>{{ . }}</span>
+          {{- end }}
+        </div>
+      {{- end }}
+
+      {{- with .description }}
+        <p>{{ . }}</p>
+      {{- end }}
+
+      {{- with .bullets }}
+        <ul class="timeline-item__list">
+          {{- range . }}
+            <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+      {{- end }}
+    </article>
+  {{- end }}
+</div>

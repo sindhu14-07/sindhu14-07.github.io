@@ -1,0 +1,12 @@
+<article class="achievement-card reveal">
+  <div class="achievement-card__top">
+    {{- with .badge }}
+      <span class="achievement-card__badge">{{ . }}</span>
+    {{- end }}
+    {{- with .year }}
+      <span class="achievement-card__year">{{ . }}</span>
+    {{- end }}
+  </div>
+  <h3 class="achievement-card__title">{{ .title }}</h3>
+  <p class="achievement-card__desc">{{ .description }}</p>
+</article>

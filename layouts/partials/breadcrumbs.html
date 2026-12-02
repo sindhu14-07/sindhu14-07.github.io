@@ -1,0 +1,19 @@
+{{- if not .IsHome -}}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumbs__list">
+    <li>
+      <a class="breadcrumbs__link" href="{{ "/" | relURL }}">Home</a>
+    </li>
+    {{- if and .Parent (not .Parent.IsHome) -}}
+      <li>
+        <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+        <a class="breadcrumbs__link" href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+      </li>
+    {{- end -}}
+    <li>
+      <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+      <span class="breadcrumbs__current" aria-current="page">{{ .Title }}</span>
+    </li>
+  </ol>
+</nav>
+{{- end -}}
