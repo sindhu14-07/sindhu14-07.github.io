@@ -137,6 +137,20 @@
     right: -8px;
   }
 
+  .decor-sticker--sparkles {
+    top: -14px;
+    left: -10px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .decor-sticker--bear {
+    bottom: 52px;
+    right: -10px;
+    width: 48px;
+    height: 48px;
+  }
+
   .photo-stack__card[data-pos="1"] {
     transform: translate3d(7px, 6px, 0) rotate(2.2deg) scale(0.96);
   }
@@ -166,6 +180,13 @@
 
   .breadcrumbs {
     flex-wrap: wrap;
+  }
+
+  .scroll-top-btn {
+    right: 1rem;
+    bottom: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
   .achievement-card p:has(img + img),

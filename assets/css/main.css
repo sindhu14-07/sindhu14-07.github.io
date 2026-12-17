@@ -5,32 +5,35 @@
 :root {
   --color-navy: #2D1B4E;
   --color-plum: #2D1B4E;
-  --color-accent: #6D28D9;
+  --color-accent: #7C3AED;
   --color-accent-bright: #8B5CF6;
-  --color-accent-hover: #5B21B6;
+  --color-accent-hover: #6D28D9;
   --color-orchid: #C084FC;
-  --color-rose-soft: #F5D0FE;
+  --color-coral: #F43F5E;
+  --color-blush: #FFF1F5;
+  --color-rose-soft: #FCE7F3;
   --color-light-blue: #F3EEFF;
   --color-light-lavender: #F3EEFF;
   --color-white: #FFFFFF;
-  --color-bg-secondary: #F9F7FD;
+  --color-bg-secondary: #FAF8FE;
   --color-text-primary: #231936;
-  --color-text-secondary: #5E5470;
-  --color-border: #E6DDF5;
-  --color-border-strong: #D0C0EB;
+  --color-text-secondary: #625875;
+  --color-border: #EAE2F8;
+  --color-border-strong: #D5C6F0;
   --color-success-bg: #ECFDF5;
   --color-success-text: #065F46;
   --color-error-bg: #FEF2F2;
   --color-error-text: #991B1B;
 
   /* Gradients */
-  --gradient-brand: linear-gradient(135deg, #2D1B4E 0%, #6D28D9 60%, #8B5CF6 100%);
-  --gradient-brand-soft: linear-gradient(135deg, #2D1B4E 0%, #5B21B6 55%, #7C3AED 100%);
-  --gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #F9F7FD 65%, #F3EEFF 100%);
-  --gradient-hero: linear-gradient(135deg, #FFFFFF 0%, #F9F7FD 50%, #F3EEFF 82%, #FDF2F8 100%);
-  --gradient-border: linear-gradient(90deg, #2D1B4E 0%, #6D28D9 45%, #A78BFA 80%, #E879F9 100%);
+  --gradient-brand: linear-gradient(135deg, #2D1B4E 0%, #7C3AED 60%, #A78BFA 100%);
+  --gradient-brand-soft: linear-gradient(135deg, #2D1B4E 0%, #6D28D9 52%, #EC4899 100%);
+  --gradient-surface: linear-gradient(180deg, #FFFFFF 0%, #FAF8FE 60%, #F3EEFF 100%);
+  --gradient-hero: linear-gradient(135deg, #FFFFFF 0%, #FAF8FE 46%, #F3EEFF 78%, #FFF1F5 100%);
+  --gradient-border: linear-gradient(90deg, #7C3AED 0%, #A78BFA 50%, #FB7185 100%);
 
   /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -41,18 +44,20 @@
   --section-py-sm: 3.25rem;
   --nav-height: 4.5rem;
 
-  /* Radii & Shadows */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 12px;
-  --shadow-xs: 0 1px 2px rgba(45, 27, 78, 0.05);
-  --shadow-sm: 0 4px 14px rgba(45, 27, 78, 0.08);
-  --shadow-md: 0 14px 32px rgba(45, 27, 78, 0.12);
-  --shadow-glow: 0 10px 26px rgba(109, 40, 217, 0.24);
+  /* Radii & Shadows (Miniso-inspired soft rounded geometry) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-xs: 0 2px 6px rgba(45, 27, 78, 0.04);
+  --shadow-sm: 0 6px 18px rgba(45, 27, 78, 0.07);
+  --shadow-md: 0 16px 36px rgba(45, 27, 78, 0.11);
+  --shadow-glow: 0 12px 28px rgba(124, 58, 237, 0.26);
 
   /* Transitions */
-  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-base: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 190ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-spring: 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 *,
@@ -146,10 +151,11 @@ a:hover {
 /* Typography Hierarchy */
 h1, h2, h3, h4, h5, h6 {
   margin: 0 0 0.75rem;
+  font-family: var(--font-display);
   color: var(--color-navy);
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 h1 {
@@ -312,14 +318,58 @@ pre code {
 
 .js-enabled .reveal {
   opacity: 0;
-  transform: translateY(20px) scale(0.99);
-  transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
 .js-enabled .reveal.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
+}
+
+/* Floating Scroll-to-Top Pill */
+.scroll-top-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--color-navy);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  pointer-events: none;
+  transition: opacity var(--transition-base),
+              transform var(--transition-spring),
+              background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  background: var(--gradient-brand);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: var(--shadow-glow);
 }
 
 @media (prefers-reduced-motion: reduce) {

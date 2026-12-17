@@ -15,14 +15,14 @@
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.25;
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
   cursor: pointer;
   text-decoration: none;
   transition: background var(--transition-base),
               color var(--transition-fast),
               border-color var(--transition-fast),
-              transform var(--transition-fast),
+              transform var(--transition-spring),
               box-shadow var(--transition-base);
 }
 
@@ -447,15 +447,16 @@
 .hero__md > p:first-child strong {
   display: inline-flex;
   align-items: center;
-  padding: 0.38rem 0.85rem;
-  background: linear-gradient(90deg, #F3EEFF 0%, #E9D5FF 100%);
-  border: 1px solid var(--color-border-strong);
+  gap: 0.4rem;
+  padding: 0.42rem 1rem;
+  background: linear-gradient(90deg, #F3EEFF 0%, #FFF1F5 100%);
+  border: 1.5px solid var(--color-border-strong);
   color: var(--color-navy);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
 }
 
 .hero__md h1 {
@@ -488,20 +489,21 @@
   margin: 0;
   display: inline-flex;
   align-items: center;
-  padding: 0.38rem 0.85rem;
+  padding: 0.42rem 0.95rem;
   font-size: 0.84375rem;
   font-weight: 600;
   color: var(--color-navy);
   background-color: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-xs);
-  transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), transform var(--transition-spring), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .hero__md ul li:hover {
   border-color: var(--color-accent);
-  transform: translateY(-1px);
+  background-color: var(--color-light-lavender);
+  transform: translateY(-2px) scale(1.02);
   box-shadow: var(--shadow-sm);
 }
 
@@ -518,11 +520,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.78rem 1.5rem;
+  padding: 0.82rem 1.65rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  border-radius: var(--radius-md);
-  transition: transform var(--transition-fast), box-shadow var(--transition-base), background var(--transition-base), border-color var(--transition-fast);
+  border-radius: var(--radius-pill);
+  transition: transform var(--transition-spring), box-shadow var(--transition-base), background var(--transition-base), border-color var(--transition-fast);
 }
 
 .hero__md > p:last-child a:first-child {
@@ -584,6 +586,30 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   z-index: -1;
+}
+
+.decor-sticker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 8px 16px rgba(45, 27, 78, 0.12));
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.decor-sticker--sparkles {
+  top: -22px;
+  left: -22px;
+  width: 60px;
+  height: 60px;
+  animation-delay: -1.4s;
+}
+
+.decor-sticker--bear {
+  bottom: 48px;
+  right: -24px;
+  width: 66px;
+  height: 66px;
+  transform: rotate(6deg);
 }
 
 .hero__illustration {
@@ -879,13 +905,14 @@
 .project-card__category {
   display: inline-block;
   align-self: flex-start;
-  padding: 0.25rem 0.7rem;
+  padding: 0.28rem 0.85rem;
   margin-bottom: 0.75rem;
-  background: linear-gradient(90deg, #F3EEFF 0%, #E9D5FF 100%);
+  background: linear-gradient(90deg, #F3EEFF 0%, #FFF1F5 100%);
+  border: 1px solid var(--color-border);
   color: var(--color-navy);
   font-size: 0.75rem;
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
 }
 
 .project-card__title {
@@ -967,18 +994,18 @@
   font-size: 0.84375rem;
   font-weight: 500;
   color: var(--color-navy);
-  background: linear-gradient(180deg, #FFFFFF 0%, #F9F7FD 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FE 100%);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  border-radius: var(--radius-pill);
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-spring), box-shadow var(--transition-fast);
 }
 
 .tech-badge:hover,
 .md-tech-grid code:hover,
 .md-badges code:hover {
-  background: linear-gradient(135deg, #F3EEFF 0%, #E9D5FF 100%);
+  background: linear-gradient(135deg, #F3EEFF 0%, #FFF1F5 100%);
   border-color: var(--color-accent);
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.03);
   box-shadow: var(--shadow-xs);
 }
 
@@ -1629,14 +1656,14 @@ textarea.form-control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.78rem 1.55rem;
+  padding: 0.85rem 1.75rem;
   background-color: var(--color-white);
   color: var(--color-navy);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   box-shadow: 0 6px 18px rgba(45, 27, 78, 0.24);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  transition: transform var(--transition-spring), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .cta-band__md a:hover {
@@ -1662,10 +1689,29 @@ textarea.form-control {
   border-bottom: 1px solid var(--color-border);
 }
 
+.footer__brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.footer__mascot {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  transition: transform var(--transition-spring);
+}
+
+.footer__brand-row:hover .footer__mascot {
+  transform: rotate(-8deg) scale(1.1);
+}
+
 .footer__brand {
   font-size: 1.08rem;
   font-weight: 700;
   color: var(--color-navy);
+}
   margin-bottom: 0.6rem;
 }
 

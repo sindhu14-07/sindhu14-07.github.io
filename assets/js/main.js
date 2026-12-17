@@ -38,7 +38,55 @@
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress, { passive: true });
     updateProgress();
+
+    /* Subtle Scroll Parallax on Hero Orbs & Frame */
+    var orb1 = document.querySelector(".hero__orb--1");
+    var orb2 = document.querySelector(".hero__orb--2");
+    var parallaxTicking = false;
+
+    if (orb1 || orb2) {
+      var applyParallax = function () {
+        var y = Math.min(window.scrollY, 700);
+        if (orb1) orb1.style.transform = "translate3d(" + (y * 0.04).toFixed(1) + "px, " + (y * 0.14).toFixed(1) + "px, 0)";
+        if (orb2) orb2.style.transform = "translate3d(" + (-y * 0.03).toFixed(1) + "px, " + (-y * 0.1).toFixed(1) + "px, 0)";
+        parallaxTicking = false;
+      };
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!parallaxTicking) {
+            window.requestAnimationFrame(applyParallax);
+            parallaxTicking = true;
+          }
+        },
+        { passive: true }
+      );
+    }
   }
+
+  /* ------------------------------------------------------------------------
+     Floating Scroll-to-Top Pill Button
+     ------------------------------------------------------------------------ */
+  var scrollTopBtn = document.createElement("button");
+  scrollTopBtn.type = "button";
+  scrollTopBtn.className = "scroll-top-btn";
+  scrollTopBtn.setAttribute("aria-label", "Scroll back to top");
+  scrollTopBtn.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="18 15 12 9 6 15"/></svg>';
+  document.body.appendChild(scrollTopBtn);
+
+  var toggleScrollTop = function () {
+    scrollTopBtn.classList.toggle("is-visible", window.scrollY > 360);
+  };
+  window.addEventListener("scroll", toggleScrollTop, { passive: true });
+  toggleScrollTop();
+
+  scrollTopBtn.addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  });
 
   /* ------------------------------------------------------------------------
      Hero Stacked Photo Deck
@@ -169,6 +217,12 @@
   /* ------------------------------------------------------------------------
      Staggered Scroll Reveal (Respects prefers-reduced-motion)
      ------------------------------------------------------------------------ */
+  document.querySelectorAll(".prose > h2, .prose > p, .prose > ul, .prose > ol, .tech-group, .contact-item, .cta-band").forEach(function (el) {
+    if (!el.classList.contains("reveal")) {
+      el.classList.add("reveal");
+    }
+  });
+
   var revealElements = document.querySelectorAll(".reveal");
 
   if (revealElements.length > 0) {

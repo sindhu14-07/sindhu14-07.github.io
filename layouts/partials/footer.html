@@ -2,7 +2,15 @@
   <div class="container">
     <div class="footer__grid">
       <div>
-        <div class="footer__brand">{{ .Site.Params.author }}</div>
+        <div class="footer__brand-row">
+          <img class="footer__mascot"
+               src="{{ "/images/decor/pastel-bunny.svg" | relURL }}"
+               alt=""
+               aria-hidden="true"
+               width="36"
+               height="36">
+          <div class="footer__brand">{{ .Site.Params.author }}</div>
+        </div>
         <p class="footer__bio">
           {{ .Site.Params.tagline }}. Computer Science and Engineering undergraduate at Kongu Engineering College, focused on clean software engineering and practical full-stack systems.
         </p>
