@@ -65,11 +65,17 @@ Achieved **Top 20** at HackFusion 2026 at VET Institute of Arts and Science (Co-
 
 The highlight of the event was meeting the **Erode District Collector** and presenting our **TNEBooks** project, sharing our vision of making educational resources more accessible. Grateful to Sathish Kumar Thiyagarajan Sir, Hari Nikesh R, Rohan J, and teammates Keerthana R, Dharshini Nachimuthu, and Sri Harinii for their constant support and teamwork.
 
-### Tata Social Enterprise Challenge
+### Tata Social Enterprise Challenge (TSEC) – Spark Social
 
-*StartupTN & IIM Calcutta Innovation Park*
+*StartupTN & IIM Calcutta Innovation Park · 14th Edition*
 
-Participated and presented through StartupTN in association with IIM Calcutta Innovation Park.
+![Pitching at Spark Social, 14th Edition of the Tata Social Enterprise Challenge](/images/achievements/tsec-spark-social.jpg)
+
+Attended **Spark Social**, a flagship outreach seminar of the 14th edition of the **Tata Social Enterprise Challenge (TSEC)**, presented by **StartupTN** in association with **IIM Calcutta Innovation Park**.
+
+The day featured insights from experienced startup builders on taking an idea from its initial stage through real-world challenges, connecting with founders solving diverse problems, and pitching our idea. The experience reinforced that beyond building a strong idea, the right guidance and opportunities play a vital role in helping it grow.
+
+Special thanks to Sathish Kumar Thiyagarajan Sir, Anand Babu Sir, Geetha Elango Mam, Hari Nikesh R, Rohan J, and the entire team for their support and encouragement throughout the journey.
 
 ### Smart India Hackathon 2025
 
