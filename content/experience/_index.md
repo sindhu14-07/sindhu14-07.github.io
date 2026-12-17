@@ -53,11 +53,17 @@ Presented an open-source project, explaining its architecture, implementation an
 
 Presented the SQLBuilder project at the Java AI Meetup organized by TNJUG and BlrJUG.
 
-### HackFusion 2026
+### HackFusion 2026 – A Hackathon, A New Perspective & A Memorable Moment
 
-*National-Level Hackathon · 2026*
+*VET Institute of Arts and Science (Co-ed) College, Erode · National-Level Hackathon (Top 20) · 2026*
 
-Achieved Top 20 in a national-level hackathon.
+![Presenting TNEBooks to the Erode District Collector during HackFusion 2026](/images/achievements/hackfusion-1.jpg)
+![Pitching the AR Smart Diving Glasses project at HackFusion 2026](/images/achievements/hackfusion-2.jpg)
+![Hackathon team presenting at VET Institute of Arts and Science, Erode](/images/achievements/hackfusion-3.jpg)
+
+Achieved **Top 20** at HackFusion 2026 at VET Institute of Arts and Science (Co-ed) College, Erode, where our team presented **AR Smart Diving Glasses** — combining Augmented Reality, Artificial Intelligence, computer vision, and real-time diving data to make scuba diving safer and more informative.
+
+The highlight of the event was meeting the **Erode District Collector** and presenting our **TNEBooks** project, sharing our vision of making educational resources more accessible. Grateful to Sathish Kumar Thiyagarajan Sir, Hari Nikesh R, Rohan J, and teammates Keerthana R, Dharshini Nachimuthu, and Sri Harinii for their constant support and teamwork.
 
 ### Tata Social Enterprise Challenge
 
