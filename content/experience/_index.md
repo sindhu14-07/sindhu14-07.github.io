@@ -56,6 +56,20 @@ Attended insightful sessions including *"India and Open Source – The Ecosystem
 
 Special thanks to Samir Kamerkar sir for spending the entire day with us, along with Geetha ma'am, Sathish sir, Kaviamudhan K S, Madhuvarshini Ramasamy, Hari Nikesh R, and Rohan J for their encouragement and support.
 
+### Bangalore JUG Meetup at Oracle Tech Hub
+
+*Bangalore Java User Group · Oracle Tech Hub · 2026*
+
+![Technical session at the Bangalore JUG Meetup at Oracle Tech Hub](/images/achievements/bangalore-jug-oracle-1.jpg)
+![Community group photo at Oracle Tech Hub during the Bangalore JUG Meetup](/images/achievements/bangalore-jug-oracle-2.jpg)
+
+Attended the **Bangalore Java User Group (Bangalore JUG) Meetup** at **Oracle Tech Hub**, diving deeper into JVM internals and the future of the Java platform beyond everyday syntax.
+
+- **Post-Mortem JVM Crash Analysis with `jcmd`** (*Fairoz Matte*): Learned how `jcmd` investigates a crashed JVM using a core dump and process revival to inspect saved JVM state and run diagnostics without restarting the application.
+- **JDK 25+: PQC, COH, Auto-Tunable ZGC, and the Future of Java** (*Vaibhav Choudhary*): Explored Post-Quantum Cryptography (PQC), Compact Object Headers (COH), and Auto-Tunable ZGC — highlighting how Java continues to evolve for security, memory efficiency, and scale.
+
+The biggest takeaway was moving from simply writing code to understanding the runtime and underlying system. Thank you to Bangalore JUG, Oracle Tech Hub, and the organizers for a memorable learning experience.
+
 ### Java AI Meetup – EPAM
 
 *TNJUG & BlrJUG · 2026*
