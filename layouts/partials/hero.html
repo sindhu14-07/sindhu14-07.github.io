@@ -1,4 +1,12 @@
 {{- $heroHTML := .heroHTML -}}
+{{- $photos := slice
+  (dict "src" "/images/sindhu.jpg" "alt" (printf "Portrait of %s" .site.Params.author) "label" .site.Params.author "sub" "B.E. CSE (2024–2028)")
+  (dict "src" "/images/achievements/epam-meetup-1.jpg" "alt" "Receiving Modern Concurrency in Java at EPAM Systems" "label" "Java AI Meetup" "sub" "EPAM Systems, Coimbatore")
+  (dict "src" "/images/achievements/tnebooks-collector-2.jpg" "alt" "Demonstrating TNEBooks to the Erode District Collector" "label" "TNEBooks Demo" "sub" "Erode District Collector")
+  (dict "src" "/images/achievements/tossconf-1.jpg" "alt" "With Samir Kamerkar and team at TOSSConf 2026" "label" "TOSSConf 2026" "sub" "Open-Source Conference")
+  (dict "src" "/images/experience/virdhi-completion.jpg" "alt" "Software Engineering Internship completion at Virdhi Tech Lab" "label" "Virdhi Tech Lab" "sub" "Software Engineering Intern")
+  (dict "src" "/images/achievements/green-lab.jpg" "alt" "Inauguration of The Green Lab at Kongu Engineering College" "label" "The Green Lab" "sub" "Open Source Lab, KEC")
+-}}
 <section class="hero">
   <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
   <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
@@ -11,14 +19,34 @@
     <div class="hero__visual">
       <div class="hero__frame">
         <div class="hero__frame-accent" aria-hidden="true"></div>
-        <img class="hero__illustration"
-             src="{{ "/images/sindhu.jpg" | relURL }}"
-             alt="Portrait of {{ .site.Params.author }}"
-             width="460"
-             height="460">
+
+        <div class="photo-stack" data-photo-stack aria-label="Featured moments photo stack">
+          {{- range $idx, $p := $photos }}
+            <figure class="photo-stack__card" data-pos="{{ $idx }}" data-label="{{ $p.label }}" data-sub="{{ $p.sub }}">
+              <img class="photo-stack__img"
+                   src="{{ $p.src | relURL }}"
+                   alt="{{ $p.alt }}"
+                   width="460"
+                   height="460"
+                   {{- if gt $idx 0 }} loading="lazy"{{- end }}>
+            </figure>
+          {{- end }}
+        </div>
+
         <div class="hero__caption">
-          <span><strong>{{ .site.Params.author }}</strong> &middot; B.E. CSE (2024&ndash;2028)</span>
-          <span>{{ .site.Params.location }}</span>
+          <div class="hero__caption-text">
+            <strong data-stack-label>{{ .site.Params.author }}</strong>
+            <span data-stack-sub>B.E. CSE (2024&ndash;2028)</span>
+          </div>
+          <div class="photo-stack__controls" aria-label="Photo stack controls">
+            <button type="button" class="photo-stack__btn" data-stack-prev aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="photo-stack__count" data-stack-count>1 / {{ len $photos }}</span>
+            <button type="button" class="photo-stack__btn" data-stack-next aria-label="Next photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>

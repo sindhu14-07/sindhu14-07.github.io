@@ -41,6 +41,87 @@
   }
 
   /* ------------------------------------------------------------------------
+     Hero Stacked Photo Deck
+     ------------------------------------------------------------------------ */
+  var photoStack = document.querySelector("[data-photo-stack]");
+  if (photoStack) {
+    var stackCards = Array.prototype.slice.call(
+      photoStack.querySelectorAll(".photo-stack__card")
+    );
+    var totalCards = stackCards.length;
+    var activeIndex = 0;
+    var labelEl = document.querySelector("[data-stack-label]");
+    var subEl = document.querySelector("[data-stack-sub]");
+    var countEl = document.querySelector("[data-stack-count]");
+    var prevBtn = document.querySelector("[data-stack-prev]");
+    var nextBtn = document.querySelector("[data-stack-next]");
+    var heroFrame = photoStack.closest(".hero__frame");
+    var stackTimer = null;
+
+    var renderStack = function () {
+      stackCards.forEach(function (card, idx) {
+        var pos = (idx - activeIndex + totalCards) % totalCards;
+        card.setAttribute("data-pos", String(pos));
+      });
+      var currentCard = stackCards[activeIndex];
+      if (currentCard) {
+        if (labelEl) labelEl.textContent = currentCard.getAttribute("data-label") || "";
+        if (subEl) subEl.textContent = currentCard.getAttribute("data-sub") || "";
+      }
+      if (countEl) {
+        countEl.textContent = (activeIndex + 1) + " / " + totalCards;
+      }
+    };
+
+    var stepStack = function (delta) {
+      activeIndex = (activeIndex + delta + totalCards) % totalCards;
+      renderStack();
+    };
+
+    var startAutoCycle = function () {
+      if (prefersReducedMotion || totalCards < 2 || stackTimer) return;
+      stackTimer = window.setInterval(function () {
+        stepStack(1);
+      }, 3800);
+    };
+
+    var stopAutoCycle = function () {
+      if (stackTimer) {
+        window.clearInterval(stackTimer);
+        stackTimer = null;
+      }
+    };
+
+    photoStack.addEventListener("click", function () {
+      stepStack(1);
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        stepStack(-1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        stepStack(1);
+      });
+    }
+
+    if (heroFrame) {
+      heroFrame.addEventListener("mouseenter", stopAutoCycle);
+      heroFrame.addEventListener("mouseleave", startAutoCycle);
+      heroFrame.addEventListener("focusin", stopAutoCycle);
+      heroFrame.addEventListener("focusout", startAutoCycle);
+    }
+
+    renderStack();
+    startAutoCycle();
+  }
+
+  /* ------------------------------------------------------------------------
      Ensure PDF Resume Links Download Cleanly
      ------------------------------------------------------------------------ */
   document.querySelectorAll('a[href$=".pdf"]').forEach(function (link) {

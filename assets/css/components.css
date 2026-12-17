@@ -602,6 +602,139 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* Stacked Photo Deck */
+.photo-stack {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.photo-stack__card {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  transform-origin: center bottom;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 460ms ease,
+              box-shadow 460ms ease,
+              filter 460ms ease;
+  will-change: transform, opacity;
+}
+
+.photo-stack__card[data-pos="0"] {
+  z-index: 4;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  opacity: 1;
+  box-shadow: var(--shadow-md);
+}
+
+.photo-stack__card[data-pos="1"] {
+  z-index: 3;
+  transform: translate3d(12px, 8px, 0) rotate(2.8deg) scale(0.955);
+  opacity: 0.88;
+  filter: saturate(0.92);
+}
+
+.photo-stack__card[data-pos="2"] {
+  z-index: 2;
+  transform: translate3d(-10px, 14px, 0) rotate(-2.4deg) scale(0.91);
+  opacity: 0.65;
+  filter: saturate(0.85);
+}
+
+.photo-stack__card:not([data-pos="0"]):not([data-pos="1"]):not([data-pos="2"]) {
+  z-index: 1;
+  transform: translate3d(0, 18px, 0) rotate(0deg) scale(0.86);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.photo-stack:hover .photo-stack__card[data-pos="0"] {
+  transform: translate3d(0, -3px, 0) rotate(-0.6deg) scale(1.01);
+}
+
+.photo-stack:hover .photo-stack__card[data-pos="1"] {
+  transform: translate3d(16px, 8px, 0) rotate(4deg) scale(0.955);
+}
+
+.photo-stack:hover .photo-stack__card[data-pos="2"] {
+  transform: translate3d(-14px, 15px, 0) rotate(-3.5deg) scale(0.91);
+}
+
+.photo-stack__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.hero__caption-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.hero__caption-text strong {
+  color: var(--color-navy);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero__caption-text span {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.photo-stack__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.photo-stack__count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  min-width: 2.4rem;
+  text-align: center;
+}
+
+.photo-stack__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.photo-stack__btn:hover {
+  background-color: var(--color-light-lavender);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
 .hero__caption {
   display: flex;
   align-items: center;
