@@ -49,6 +49,7 @@
   .grid-3,
   .interest-grid,
   .contact-grid,
+  .contact-list,
   .project-detail__layout,
   .footer__grid {
     grid-template-columns: 1fr;

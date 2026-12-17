@@ -10,7 +10,7 @@
   </section>
 
   <section class="section">
-    <div class="container contact-grid">
+    <div class="container">
       <div>
         <h2>Direct Channels</h2>
         <p style="color: var(--color-text-secondary);">
@@ -76,45 +76,6 @@
           {{- partial "button.html" (dict "text" "Send Email" "url" (printf "mailto:%s" .Site.Params.email) "variant" "primary") -}}
           {{- partial "button.html" (dict "text" "Download Resume" "url" (.Site.Params.resumeURL | relURL) "variant" "secondary" "download" true) -}}
         </div>
-      </div>
-
-      <div class="form-card reveal">
-        <h2 style="margin-bottom: 0.35rem;">Send a Message</h2>
-        <p style="color: var(--color-text-secondary); font-size: 0.9375rem; margin-bottom: 1.25rem;">
-          Use the form below to compose a structured message.
-        </p>
-
-        <form novalidate
-              data-contact-form
-              data-endpoint="{{ .Site.Params.formEndpoint }}"
-              data-recipient="{{ .Site.Params.email }}">
-          <div class="form-group">
-            <label class="form-label" for="contact-name">Your Name</label>
-            <input class="form-control" id="contact-name" name="name" type="text" autocomplete="name" required placeholder="Enter your full name">
-            <span class="form-error" data-error-for="contact-name" role="alert"></span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="contact-email">Email Address</label>
-            <input class="form-control" id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-            <span class="form-error" data-error-for="contact-email" role="alert"></span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="contact-subject">Subject</label>
-            <input class="form-control" id="contact-subject" name="subject" type="text" required placeholder="Internship opportunity / Project collaboration">
-            <span class="form-error" data-error-for="contact-subject" role="alert"></span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="contact-message">Message</label>
-            <textarea class="form-control" id="contact-message" name="message" required placeholder="Share details about your inquiry..."></textarea>
-            <span class="form-error" data-error-for="contact-message" role="alert"></span>
-          </div>
-
-          <button class="btn btn--primary" type="submit" style="width: 100%;">Send Message</button>
-          <div data-form-status hidden aria-live="polite"></div>
-        </form>
       </div>
     </div>
   </section>
