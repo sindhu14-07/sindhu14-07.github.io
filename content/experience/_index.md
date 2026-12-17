@@ -1,6 +1,6 @@
 ---
 title: "Experience & Achievements"
-description: "Internship at Virdhi Tech Lab Pvt Ltd, The Green Lab at KEC, TNEbooks school visit at Uthukuli, TOSSConf 2026, Java AI Meetup at EPAM, HackFusion 2026 Top 20, SIH '25, and leadership roles."
+description: "Internship at Virdhi Tech Lab Pvt Ltd, The Green Lab at KEC, TNEbooks school visit at Uthukuli, TOSSConf 2026, Java AI Meetup at EPAM, HackFusion 2026 Top 20, and leadership roles."
 ---
 
 Software engineering internship experience, developer community presentations, hackathons, and campus leadership.
@@ -149,12 +149,6 @@ Attended **Spark Social**, a flagship outreach seminar of the 14th edition of th
 The day featured insights from experienced startup builders on taking an idea from its initial stage through real-world challenges, connecting with founders solving diverse problems, and pitching our idea. The experience reinforced that beyond building a strong idea, the right guidance and opportunities play a vital role in helping it grow.
 
 Special thanks to Sathish Kumar Thiyagarajan Sir, Anand Babu Sir, Geetha Elango Mam, Hari Nikesh R, Rohan J, and the entire team for their support and encouragement throughout the journey.
-
-### Smart India Hackathon 2025
-
-*SIH '25 · 2025*
-
-Participated in SIH '25.
 
 ---
 
