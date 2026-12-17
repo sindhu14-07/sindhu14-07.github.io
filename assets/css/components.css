@@ -46,14 +46,18 @@
   background: var(--gradient-brand);
   color: var(--color-white);
   border-color: var(--color-accent);
-  box-shadow: 0 4px 12px rgba(18, 59, 112, 0.16);
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.2);
 }
 
 .btn--primary:hover {
-  background: linear-gradient(135deg, #0E315E 0%, #1B56A8 100%);
+  background: linear-gradient(135deg, #241340 0%, #5B21B6 60%, #7C3AED 100%);
   color: var(--color-white);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow);
+}
+
+.btn--primary:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn--secondary {
@@ -63,7 +67,7 @@
 }
 
 .btn--secondary:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #EAF2FC 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3EEFF 100%);
   border-color: var(--color-accent);
   color: var(--color-navy);
   transform: translateY(-2px);
@@ -80,9 +84,17 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(252, 250, 255, 0.94);
+  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--color-border-strong);
 }
 
 .navbar {
@@ -120,12 +132,13 @@
   font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  box-shadow: 0 3px 10px rgba(36, 107, 206, 0.22);
-  transition: transform var(--transition-fast);
+  box-shadow: 0 3px 12px rgba(109, 40, 217, 0.24);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .navbar__brand:hover .navbar__monogram {
-  transform: rotate(-4deg) scale(1.04);
+  transform: rotate(-4deg) scale(1.05);
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.32);
 }
 
 .navbar__links {
@@ -233,7 +246,7 @@
 
 .navbar__mobile-link:hover,
 .navbar__mobile-link--active {
-  background: linear-gradient(90deg, #EAF2FC 0%, #F5F8FC 100%);
+  background: linear-gradient(90deg, #F3EEFF 0%, #F9F7FD 100%);
   color: var(--color-navy);
   font-weight: 600;
 }
@@ -252,7 +265,19 @@
 }
 
 .section-heading__main h2 {
-  margin-bottom: 0.5rem;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.section-heading__main h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.45rem;
+  border-radius: 999px;
+  background: var(--gradient-border);
 }
 
 .section-heading__main p {
@@ -379,19 +404,19 @@
 }
 
 .hero__orb--1 {
-  width: 340px;
-  height: 340px;
-  top: -110px;
-  right: 8%;
-  background: radial-gradient(circle, rgba(36, 107, 206, 0.18) 0%, rgba(234, 242, 252, 0) 70%);
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  right: 6%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.24) 0%, rgba(243, 238, 255, 0) 70%);
 }
 
 .hero__orb--2 {
-  width: 280px;
-  height: 280px;
-  bottom: -90px;
+  width: 300px;
+  height: 300px;
+  bottom: -95px;
   left: -60px;
-  background: radial-gradient(circle, rgba(18, 59, 112, 0.12) 0%, rgba(234, 242, 252, 0) 70%);
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.2) 0%, rgba(253, 242, 248, 0) 70%);
   animation-delay: -5s;
 }
 
@@ -423,7 +448,7 @@
   display: inline-flex;
   align-items: center;
   padding: 0.38rem 0.85rem;
-  background: linear-gradient(90deg, #EAF2FC 0%, #DCEBFC 100%);
+  background: linear-gradient(90deg, #F3EEFF 0%, #E9D5FF 100%);
   border: 1px solid var(--color-border-strong);
   color: var(--color-navy);
   font-size: 0.75rem;
@@ -503,7 +528,7 @@
 .hero__md > p:last-child a:first-child {
   background: var(--gradient-brand);
   color: var(--color-white);
-  box-shadow: 0 6px 18px rgba(36, 107, 206, 0.24);
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.25);
 }
 
 .hero__md > p:last-child a:first-child:hover {
@@ -518,7 +543,7 @@
 }
 
 .hero__md > p:last-child a:last-child:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #EAF2FC 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3EEFF 100%);
   border-color: var(--color-accent);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
@@ -531,7 +556,7 @@
 
 .hero__frame {
   position: relative;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FC 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F7FD 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
@@ -539,13 +564,23 @@
   animation: floatSlow 6s ease-in-out infinite;
 }
 
+.hero__frame::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: calc(var(--radius-lg) + 10px);
+  background: radial-gradient(circle at 75% 20%, rgba(167, 139, 250, 0.22), rgba(245, 208, 254, 0.08) 55%, transparent 75%);
+  z-index: -2;
+  pointer-events: none;
+}
+
 .hero__frame-accent {
   position: absolute;
   top: -12px;
   right: -12px;
-  width: 76px;
-  height: 76px;
-  background: linear-gradient(135deg, #EAF2FC 0%, #D4E6FC 100%);
+  width: 78px;
+  height: 78px;
+  background: linear-gradient(135deg, #F3EEFF 0%, #E9D5FF 100%);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   z-index: -1;
@@ -554,9 +589,17 @@
 .hero__illustration {
   width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   border-radius: var(--radius-md);
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--transition-base);
+}
+
+.hero__frame:hover .hero__illustration {
+  transform: scale(1.015);
+  box-shadow: var(--shadow-sm);
 }
 
 .hero__caption {
@@ -587,7 +630,7 @@
 .md-highlights li {
   position: relative;
   margin: 0;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 1.35rem 1.25rem;
@@ -705,7 +748,7 @@
   align-self: flex-start;
   padding: 0.25rem 0.7rem;
   margin-bottom: 0.75rem;
-  background: linear-gradient(90deg, #EAF2FC 0%, #DCEBFC 100%);
+  background: linear-gradient(90deg, #F3EEFF 0%, #E9D5FF 100%);
   color: var(--color-navy);
   font-size: 0.75rem;
   font-weight: 600;
@@ -791,7 +834,7 @@
   font-size: 0.84375rem;
   font-weight: 500;
   color: var(--color-navy);
-  background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FC 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9F7FD 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
@@ -800,7 +843,7 @@
 .tech-badge:hover,
 .md-tech-grid code:hover,
 .md-badges code:hover {
-  background: linear-gradient(135deg, #EAF2FC 0%, #DCEBFC 100%);
+  background: linear-gradient(135deg, #F3EEFF 0%, #E9D5FF 100%);
   border-color: var(--color-accent);
   transform: translateY(-1px);
   box-shadow: var(--shadow-xs);
@@ -808,6 +851,7 @@
 
 .tech-group {
   position: relative;
+  overflow: hidden;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -815,10 +859,27 @@
   transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
 }
 
+.tech-group::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-border);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--transition-base);
+}
+
 .tech-group:hover {
   border-color: var(--color-border-strong);
   box-shadow: var(--shadow-sm);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+
+.tech-group:hover::before {
+  transform: scaleX(1);
 }
 
 .tech-group h3 {
@@ -873,7 +934,7 @@
   top: 0.45rem;
   bottom: 0.45rem;
   width: 2px;
-  background: linear-gradient(180deg, #123B70 0%, #246BCE 50%, #CBD8E8 100%);
+  background: linear-gradient(180deg, #2D1B4E 0%, #6D28D9 50%, #D0C0EB 100%);
 }
 
 .timeline-item {
@@ -931,7 +992,7 @@
 .achievement-card,
 .interest-card {
   position: relative;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 1.4rem;
@@ -956,7 +1017,7 @@
   display: inline-block;
   font-style: normal;
   padding: 0.2rem 0.6rem;
-  background: linear-gradient(90deg, #EAF2FC 0%, #DCEBFC 100%);
+  background: linear-gradient(90deg, #F3EEFF 0%, #E9D5FF 100%);
   color: var(--color-navy);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1032,7 +1093,7 @@
 .prose blockquote {
   margin: 1.5rem 0;
   padding: 1rem 1.25rem;
-  background: linear-gradient(90deg, #EAF2FC 0%, #F5F8FC 100%);
+  background: linear-gradient(90deg, #F3EEFF 0%, #F9F7FD 100%);
   border-left: 3px solid var(--color-accent);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   color: var(--color-navy);
@@ -1130,7 +1191,7 @@
   width: 2.35rem;
   height: 2.35rem;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #EAF2FC 0%, #D7E7FC 100%);
+  background: linear-gradient(135deg, #F3EEFF 0%, #E9D5FF 100%);
   color: var(--color-accent);
   flex-shrink: 0;
 }
@@ -1159,7 +1220,7 @@
 
 /* Forms */
 .form-card {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
@@ -1257,7 +1318,7 @@ textarea.form-control {
 }
 
 .social-link:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #EAF2FC 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3EEFF 100%);
   border-color: var(--color-accent);
   color: var(--color-navy);
   transform: translateY(-1px);
@@ -1309,20 +1370,20 @@ textarea.form-control {
   font-weight: 600;
   font-size: 0.95rem;
   border-radius: var(--radius-md);
-  box-shadow: 0 6px 18px rgba(10, 32, 66, 0.22);
+  box-shadow: 0 6px 18px rgba(45, 27, 78, 0.24);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .cta-band__md a:hover {
-  background-color: var(--color-light-blue);
+  background-color: var(--color-light-lavender);
   color: var(--color-navy);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(10, 32, 66, 0.3);
+  box-shadow: 0 10px 24px rgba(45, 27, 78, 0.34);
 }
 
 /* Footer */
 .site-footer {
-  background: linear-gradient(180deg, #F5F8FC 0%, #EEF4FC 100%);
+  background: linear-gradient(180deg, #F9F7FD 0%, #F3EEFF 100%);
   border-top: 1px solid var(--color-border);
   padding-top: 3rem;
   padding-bottom: 2rem;

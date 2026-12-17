@@ -4,6 +4,18 @@
   document.documentElement.classList.add("js-enabled");
 
   /* ------------------------------------------------------------------------
+     Sticky Header Scroll State
+     ------------------------------------------------------------------------ */
+  var siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    var updateHeaderScroll = function () {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+    };
+    window.addEventListener("scroll", updateHeaderScroll, { passive: true });
+    updateHeaderScroll();
+  }
+
+  /* ------------------------------------------------------------------------
      Top Scroll Progress Bar
      ------------------------------------------------------------------------ */
   var prefersReducedMotion =
@@ -85,7 +97,7 @@
       });
     } else {
       // Add subtle stagger delay for sibling cards inside grids/timelines
-      document.querySelectorAll(".grid-2, .grid-3, .interest-grid, .timeline").forEach(function (group) {
+      document.querySelectorAll(".grid-2, .grid-3, .interest-grid, .timeline, .md-highlights ul, .md-pro-grid ul").forEach(function (group) {
         group.querySelectorAll(":scope > .reveal").forEach(function (item, idx) {
           item.style.transitionDelay = Math.min(idx * 70, 280) + "ms";
         });
