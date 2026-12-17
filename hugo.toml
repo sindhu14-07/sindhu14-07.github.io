@@ -1,5 +1,5 @@
 baseURL = 'https://sindhu14-07.github.io/'
-locale = 'en-us'
+languageCode = 'en-us'
 title = 'Sindhu D | Software Developer & Full-Stack Portfolio'
 enableRobotsTXT = true
 enableEmoji = false
