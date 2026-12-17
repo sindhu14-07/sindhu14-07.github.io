@@ -41,11 +41,20 @@ The event was graced by Jayasurya Balasubramaniyam, Ram Prakash, and Dr. R. Bask
 
 Spent two days at Kongu Matric Higher Secondary School in Uthukuli as part of the TNEbooks journey, stepping beyond the development desk to observe real classroom learning environments firsthand. Seeing how students learn, how teachers explain concepts, and how educational resources are used in practice brought fresh perspective and meaningful ideas to carry forward in building TNEbooks.
 
-### TOSSConf 2026
+### TOSSConf 2026 – More Than Just Presenting a Project
 
 *Open-Source Conference · 2026*
 
-Presented an open-source project, explaining its architecture, implementation and key features to the developer community.
+![With Samir Kamerkar and the team at TOSSConf 2026](/images/achievements/tossconf-1.jpg)
+![Discussing TNEBooks with attendees at TOSSConf 2026](/images/achievements/tossconf-2.jpg)
+![Demonstrating TNEBooks live to the open-source community at TOSSConf 2026](/images/achievements/tossconf-3.jpg)
+![Engaging in open-source conversations around TNEBooks at TOSSConf 2026](/images/achievements/tossconf-4.jpg)
+
+Presented **TNEBooks** to the open-source community at **TOSSConf 2026**, discussing architecture, implementation, and how student-built projects can grow beyond the classroom through community collaboration and feedback.
+
+Attended insightful sessions including *"India and Open Source – The Ecosystem of Opportunities"* by **Samir Kamerkar** and *"Modern Authentication for PostgreSQL: Integrating OAuth/OIDC with Multiple Identity Providers"* by **Chandrasekar Balasubramanian**, gaining broader perspectives on open-source ecosystems, database security, and identity management.
+
+Special thanks to Samir Kamerkar sir for spending the entire day with us, along with Geetha ma'am, Sathish sir, Kaviamudhan K S, Madhuvarshini Ramasamy, Hari Nikesh R, and Rohan J for their encouragement and support.
 
 ### Java AI Meetup – EPAM
 

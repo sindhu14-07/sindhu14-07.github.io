@@ -109,7 +109,9 @@
   .achievement-card p:has(img + img),
   .timeline-item p:has(img + img),
   .achievement-card p:has(img + img + img),
-  .timeline-item p:has(img + img + img) {
+  .timeline-item p:has(img + img + img),
+  .achievement-card p:has(img + img + img + img),
+  .timeline-item p:has(img + img + img + img) {
     grid-template-columns: 1fr;
   }
 }

@@ -1151,6 +1151,12 @@
   max-width: 100%;
 }
 
+.achievement-card p:has(img + img + img + img),
+.timeline-item p:has(img + img + img + img) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 720px;
+}
+
 .achievement-card p:has(img + img) img,
 .timeline-item p:has(img + img) img {
   margin: 0;
