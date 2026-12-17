@@ -45,20 +45,34 @@
           </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom: 2.5rem;">
-          {{- range after 1 $achParts }}
-            <article class="achievement-card reveal">
-              {{ printf "<h3%s" . | safeHTML }}
-            </article>
-          {{- end }}
-        </div>
-
-        <h3 style="margin-bottom: 1.25rem;">Event Timeline</h3>
         <div class="timeline">
           {{- range after 1 $achParts }}
-            <article class="timeline-item reveal">
-              {{ printf "<h3%s" . | safeHTML }}
-            </article>
+            {{- $h3Split := split . "</h3>" -}}
+            {{- $titleHTML := printf "<h3%s</h3>" (index $h3Split 0) -}}
+            {{- $afterTitle := delimit (after 1 $h3Split) "</h3>" | strings.TrimSpace -}}
+            {{- $metaHTML := "" -}}
+            {{- $bodyHTML := $afterTitle -}}
+            {{- if strings.HasPrefix $afterTitle "<p><em>" -}}
+              {{- $pSplit := split $afterTitle "</p>" -}}
+              {{- $metaHTML = printf "%s</p>" (index $pSplit 0) -}}
+              {{- $bodyHTML = delimit (after 1 $pSplit) "</p>" | strings.TrimSpace -}}
+            {{- end -}}
+            <details class="timeline-item timeline-accordion reveal">
+              <summary class="timeline-accordion__summary">
+                <div class="timeline-accordion__header">
+                  {{ $titleHTML | safeHTML }}
+                  {{- with $metaHTML }}
+                    <div class="timeline-accordion__meta">{{ . | safeHTML }}</div>
+                  {{- end }}
+                </div>
+                <span class="timeline-accordion__chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </summary>
+              <div class="timeline-accordion__body">
+                {{ $bodyHTML | safeHTML }}
+              </div>
+            </details>
           {{- end }}
         </div>
       </div>
