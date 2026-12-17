@@ -14,13 +14,13 @@ I'm a Computer Science and Engineering student at Kongu Engineering College with
 
 ### B.E. Computer Science and Engineering
 
-*Kongu Engineering College · 2024–2028 · Erode, Tamil Nadu · CGPA: 8.14/10*
+*[Kongu Engineering College](https://www.kongu.ac.in) · 2024–2028 · Erode, Tamil Nadu · CGPA: 8.14/10*
 
 Undergraduate studies in software engineering, data structures, database management systems, operating systems, and full-stack application development.
 
 ### Higher Secondary Education
 
-*Kongu Vellalar Matriculation Higher Secondary School · 2023–2024 · Percentage: 90%*
+*[Kongu Vellalar Matriculation Higher Secondary School](https://kvmschool.ac.in) · 2023–2024 · Percentage: 90%*
 
 Completed higher secondary education with strong foundations in mathematics and computer science.
 

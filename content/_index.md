@@ -17,7 +17,7 @@ I'm a Computer Science undergraduate passionate about software development, full
 
 ---
 
-- **Education:** Computer Science and Engineering – Kongu Engineering College (2024–2028 · Erode, Tamil Nadu)
+- **Education:** Computer Science and Engineering – [Kongu Engineering College](https://www.kongu.ac.in) (2024–2028 · Erode, Tamil Nadu)
 - **Academics:** CGPA – 8.14/10 (B.E. Computer Science and Engineering)
 - **Internship:** Software Engineering Internship – Virdhi Tech Lab Pvt Ltd (May–August 2026 · Chennai)
 - **Recognition:** HackFusion 2026 – Top 20 (National-Level Hackathon)

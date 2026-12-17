@@ -105,4 +105,9 @@
   .cta-band {
     padding: 1.75rem 1.35rem;
   }
+
+  .achievement-card p:has(img + img),
+  .timeline-item p:has(img + img) {
+    grid-template-columns: 1fr;
+  }
 }
